@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senhas Seguras • Proteja sua vida digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #10b981;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .nav-link {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: #10b981;
+            transform: translateY(-1px);
+        }
+
+        .card {
+            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1), 
+                       box-shadow 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .strength-bar {
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                       background-color 0.3s ease;
+        }
+
+        .criterion {
+            transition: all 0.2s ease;
+        }
+
+        .password-input {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .modern-shadow {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 
+                       0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1135 100%);
+        }
+
+        .security-gradient {
+            background: linear-gradient(90deg, #10b981, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tip-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(16 185 129 / 0.1), 0 4px 6px -4px rgb(16 185 129 / 0.1);
+        }
+
+        .metric {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+    <!-- Navbar -->
+    <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-inner">
+                        <i class="fa-solid fa-shield-halved text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-3xl font-semibold tracking-tighter">Senhas</span>
+                        <span class="font-display text-3xl font-semibold tracking-tighter text-emerald-400">Seguras</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-x-8 text-sm">
+                    <a href="#por-que" class="nav-link text-slate-300 hover:text-white font-medium">Por que importa?</a>
+                    <a href="#dicas" class="nav-link text-slate-300 hover:text-white font-medium">Dicas</a>
+                    <a href="#ferramentas" class="nav-link text-slate-300 hover:text-white font-medium">Ferramentas</a>
+                    <a href="#gerenciadores" class="nav-link text-slate-300 hover:text-white font-medium">Gerenciadores</a>
+                </div>
+
+                <div class="flex items-center gap-x-3">
+                    <a href="#ferramentas" 
+                       class="hidden sm:flex items-center gap-x-2 px-5 py-2.5 bg-white text-slate-900 hover:bg-slate-100 transition-all font-semibold text-sm rounded-3xl shadow-sm">
+                        <i class="fa-solid fa-magic mr-2"></i>
+                        <span>Testar agora</span>
+                    </a>
+                    <button onclick="document.getElementById('ferramentas').scrollIntoView({ behavior: 'smooth' })" 
+                            class="md:hidden px-4 py-2 bg-emerald-500 hover:bg-emerald-600 transition-all text-white text-sm font-semibold rounded-3xl flex items-center gap-x-2">
+                        <i class="fa-solid fa-tools"></i>
+                        <span class="hidden xs:inline">Testar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg pt-16 pb-20">
+        <div class="max-w-screen-xl mx-auto px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 mb-6">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="text-emerald-400 text-sm font-semibold tracking-wider">ATUALIZADO EM 2026</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-display font-bold tracking-tighter leading-none mb-6">
+                    Proteja sua vida<br>digital com<br>
+                    <span class="security-gradient">senhas fortes</span>.
+                </h1>
+                
+                <p class="max-w-lg text-xl text-slate-400 mb-10">
+                    Aprenda a criar senhas impossíveis de serem hackeadas e 
+                    descubra as melhores ferramentas para manter sua vida online segura.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="document.getElementById('ferramentas').scrollIntoView({ behavior: 'smooth' })" 
+                            class="group flex items-center justify-center gap-x-3 px-8 py-4 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition-all text-white font-semibold text-lg rounded-3xl shadow-xl shadow-emerald-500/25">
+                        <span>Gerar senha segura agora</span>
+                        <i class="fa-solid fa-arrow-right group-active:translate-x-1 transition-transform"></i>
+                    </button>
+                    
+                    <button onclick="document.getElementById('por-que').scrollIntoView({ behavior: 'smooth' })" 
+                            class="flex items-center justify-center gap-x-3 px-8 py-4 bg-slate-800 hover:bg-slate-700 transition-all border border-slate-700 text-white font-semibold text-lg rounded-3xl">
+                        <span>Entender o risco</span>
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-x-8 mt-10 text-sm">
+                    <div class="flex -space-x-2">
+                        <div class="w-8 h-8 bg-slate-700 border-2 border-slate-950 rounded-full overflow-hidden"><img src="https://i.pravatar.cc/32?img=1" alt=""></div>
+                        <div class="w-8 h-8 bg-slate-700 border-2 border-slate-950 rounded-full overflow-hidden"><img src="https://i.pravatar.cc/32?img=5" alt=""></div>
+                        <div class="w-8 h-8 bg-slate-700 border-2 border-slate-950 rounded-full overflow-hidden"><img src="https://i.pravatar.cc/32?img=8" alt=""></div>
+                    </div>
+                    <div class="text-slate-400">
+                        <span class="font-semibold text-emerald-400">+280 mil</span> pessoas já melhoraram suas senhas hoje
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Section -->
+    <div class="border-b border-slate-800 bg-slate-900">
+        <div class="max-w-screen-xl mx-auto px-8 py-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-4xl font-display font-bold text-emerald-400 stat-number">81%</div>
+                    <div class="text-slate-400 mt-1">das violações de dados envolvem senhas fracas ou reutilizadas</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-display font-bold text-emerald-400 stat-number">2.8s</div>
+                    <div class="text-slate-400 mt-1">é o tempo médio para um hacker quebrar uma senha de 8 caracteres</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-display font-bold text-emerald-400 stat-number">65%</div>
+                    <div class="text-slate-400 mt-1">das pessoas reutilizam a mesma senha em vários sites</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-display font-bold text-emerald-400 stat-number">12+</div>
+                    <div class="text-slate-400 mt-1">caracteres é o mínimo recomendado pela NIST em 2026</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Por que importa -->
+    <section id="por-que" class="max-w-screen-xl mx-auto px-8 py-20">
+        <div class="max-w-2xl mb-12">
+            <div class="uppercase tracking-[3px] text-emerald-400 text-xs font-bold mb-3">O PROBLEMA</div>
+            <h2 class="section-header">Por que senhas fracas ainda são um problema enorme?</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="card bg-slate-900 border border-slate-800 rounded-3xl p-8">
+                <div class="w-12 h-12 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-user-secret text-red-400 text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl mb-3">Ataques automatizados</h3>
+                <p class="text-slate-400">Hackers usam computadores que testam bilhões de senhas por segundo. Uma senha simples como "senha123" é quebrada em menos de 1 segundo.</p>
+            </div>
+            
+            <div class="card bg-slate-900 border border-slate-800 rounded-3xl p-8">
+                <div class="w-12 h-12 bg-orange-500/10 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-sync text-orange-400 text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl mb-3">Reutilização de senhas</h3>
+                <p class="text-slate-400">Quando você usa a mesma senha em vários sites e um deles é hackeado, todos os seus outros acessos ficam comprometidos automaticamente.</p>
+            </div>
+            
+            <div class="card bg-slate-900 border border-slate-800 rounded-3xl p-8">
+                <div class="w-12 h-12 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-database text-amber-400 text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl mb-3">Vazamentos em massa</h3>
+                <p class="text-slate-400">Milhões de senhas vazam todos os anos. Sites como Have I Been Pwned mostram que bilhões de contas já foram comprometidas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Características de uma senha segura -->
+    <section class="bg-slate-900 border-y border-slate-800">
+        <div class="max-w-screen-xl mx-auto px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-x-16 gap-y-12 items-center">
+                <div>
+                    <div class="uppercase tracking-[3px] text-emerald-400 text-xs font-bold mb-3">O PADRÃO DE OURO</div>
+                    <h2 class="section-header mb-6">O que torna uma senha realmente segura?</h2>
+                    <p class="text-lg text-slate-400">De acordo com as recomendações atuais da NIST e especialistas em segurança, uma boa senha deve seguir estes critérios:</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex gap-4 p-5 bg-slate-950 border border-slate-800 rounded-3xl">
+                        <div class="w-9 h-9 flex-shrink-0 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-ruler-horizontal text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Comprimento mínimo de 12 caracteres</div>
+                            <div class="text-sm text-slate-400 mt-0.5">Quanto mais longa, melhor. Senhas com 16+ caracteres são extremamente difíceis de quebrar.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 p-5 bg-slate-950 border border-slate-800 rounded-3xl">
+                        <div class="w-9 h-9 flex-shrink-0 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-random text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Alta entropia (aleatoriedade)</div>
+                            <div class="text-sm text-slate-400 mt-0.5">Use uma mistura de letras maiúsculas, minúsculas, números e símbolos especiais.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 p-5 bg-slate-950 border border-slate-800 rounded-3xl">
+                        <div class="w-9 h-9 flex-shrink-0 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-key text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Única para cada serviço</div>
+                            <div class="text-sm text-slate-400 mt-0.5">Nunca reutilize a mesma senha. Cada conta deve ter sua própria senha exclusiva.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dicas Práticas -->
+    <section id="dicas" class="max-w-screen-xl mx-auto px-8 py-20">
+        <div class="max-w-2xl mb-10">
+            <div class="text-emerald-400 text-xs tracking-[3px] font-bold mb-3">BOAS PRÁTICAS</div>
+            <h2 class="section-header">Dicas práticas para criar senhas fortes</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dica 1 -->
+            <div class="tip-card bg-slate-900 border border-slate-800 rounded-3xl p-7">
+                <div class="flex items-start gap-4">
+                    <div class="text-emerald-400 text-4xl font-display font-bold">01</div>
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-lg">Use frases longas (passphrases)</h4>
+                        <p class="text-slate-400 mt-2">Em vez de "Senha123!", use algo como <span class="font-mono text-emerald-300">"CavaloBicicletaAzul2026!"</span>. São mais fáceis de lembrar e muito mais seguras.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-card bg-slate-900 border border-slate-800 rounded-3xl p-7">
+                <div class="flex items-start gap-4">
+                    <div class="text-emerald-400 text-4xl font-display font-bold">02</div>
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-lg">Evite informações pessoais</h4>
+                        <p class="text-slate-400 mt-2">Não use nome, data de nascimento, nome de pet, cidade ou qualquer coisa que possa ser descoberta nas suas redes sociais.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-card bg-slate-900 border border-slate-800 rounded-3xl p-7">
+                <div class="flex items-start gap-4">
+                    <div class="text-emerald-400 text-4xl font-display font-bold">03</div>
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-lg">Ative a verificação em duas etapas</h4>
+                        <p class="text-slate-400 mt-2">Mesmo que alguém descubra sua senha, o 2FA impede o acesso à sua conta. Prefira apps autenticadores ao SMS.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-card bg-slate-900 border border-slate-800 rounded-3xl p-7">
+                <div class="flex items-start gap-4">
+                    <div class="text-emerald-400 text-4xl font-display font-bold">04</div>
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-lg">Use um gerenciador de senhas</h4>
+                        <p class="text-slate-400 mt-2">Ferramentas como Bitwarden, 1Password ou KeePass geram e armazenam senhas complexas automaticamente.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-card bg-slate-900 border border-slate-800 rounded-3xl p-7">
+                <div class="flex items-start gap-4">
+                    <div class="text-emerald-400 text-4xl font-display font-bold">05</div>
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-lg">Verifique se sua senha vazou</h4>
+                        <p class="text-slate-400 mt-2">Acesse <a href="https://haveibeenpwned.com" target="_blank" class="text-emerald-400 hover:underline">haveibeenpwned.com</a> e veja se seu e-mail ou senha já foi exposto em vazamentos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-card bg-slate-900 border border-slate-800 rounded-3xl p-7">
+                <div class="flex items-start gap-4">
+                    <div class="text-emerald-400 text-4xl font-display font-bold">06</div>
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-lg">Atualize senhas importantes regularmente</h4>
+                        <p class="text-slate-400 mt-2">Especialmente para e-mail, banco e redes sociais importantes. Não precisa mudar todas as semanas, mas revise a cada 6-12 meses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Erros Comuns -->
+    <section class="max-w-screen-xl mx-auto px-8 pb-20">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-10">
+            <div class="flex flex-col lg:flex-row gap-10">
+                <div class="lg:w-5/12">
+                    <div class="text-red-400 text-xs tracking-[3px] font-bold mb-3">O QUE NÃO FAZER</div>
+                    <h2 class="section-header">Erros comuns que colocam você em risco</h2>
+                </div>
+                <div class="lg:w-7/12 space-y-5 text-sm">
+                    <div class="flex gap-4 items-start">
+                        <i class="fa-solid fa-times-circle text-red-400 mt-1 text-xl"></i>
+                        <div><span class="font-semibold">Usar "123456", "senha", "qwerty"</span> — ainda são as senhas mais usadas no mundo.</div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <i class="fa-solid fa-times-circle text-red-400 mt-1 text-xl"></i>
+                        <div><span class="font-semibold">Reutilizar a mesma senha</span> em vários sites (o erro mais perigoso).</div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <i class="fa-solid fa-times-circle text-red-400 mt-1 text-xl"></i>
+                        <div><span class="font-semibold">Usar informações pessoais</span> como nome do filho, data de nascimento ou time de futebol.</div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <i class="fa-solid fa-times-circle text-red-400 mt-1 text-xl"></i>
+                        <div><span class="font-semibold">Compartilhar senhas por WhatsApp, e-mail ou mensagem</span>.</div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <i class="fa-solid fa-times-circle text-red-400 mt-1 text-xl"></i>
+                        <div><span class="font-semibold">Não ativar 2FA</span> quando o serviço oferece.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gerenciadores de Senhas -->
+    <section id="gerenciadores" class="max-w-screen-xl mx-auto px-8 py-16">
+        <div class="text-center mb-12">
+            <div class="text-emerald-400 text-xs tracking-[3px] font-bold mb-3">A MELHOR SOLUÇÃO</div>
+            <h2 class="section-header">Use um gerenciador de senhas</h2>
+            <p class="max-w-md mx-auto mt-4 text-slate-400">É a forma mais prática e segura de gerenciar todas as suas senhas.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="card bg-slate-900 border border-slate-800 rounded-3xl p-8">
+                <div class="flex items-center gap-x-4 mb-5">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-globe text-emerald-400 text-3xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-xl">Bitwarden</div>
+                        <div class="text-xs text-emerald-400">Grátis e open source</div>
+                    </div>
+                </div>
+                <p class="text-slate-400 text-sm">Excelente opção gratuita com recursos completos. Disponível em todos os dispositivos e navegadores.</p>
+                <div class="mt-6 pt-6 border-t border-slate-800">
+                    <a href="https://bitwarden.com" target="_blank" class="inline-flex items-center text-emerald-400 hover:text-emerald-300 text-sm font-medium">
+                        Visitar site <i class="fa-solid fa-external-link-alt ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card bg-slate-900 border border-slate-800 rounded-3xl p-8">
+                <div class="flex items-center gap-x-4 mb-5">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-lock text-emerald-400 text-3xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-xl">1Password</div>
+                        <div class="text-xs text-emerald-400">Pago • Mais completo</div>
+                    </div>
+                </div>
+                <p class="text-slate-400 text-sm">Uma das melhores experiências do mercado. Ótimo para famílias e equipes com recursos avançados.</p>
+                <div class="mt-6 pt-6 border-t border-slate-800">
+                    <a href="https://1password.com" target="_blank" class="inline-flex items-center text-emerald-400 hover:text-emerald-300 text-sm font-medium">
+                        Visitar site <i class="fa-solid fa-external-link-alt ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card bg-slate-900 border border-slate-800 rounded-3xl p-8">
+                <div class="flex items-center gap-x-4 mb-5">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-key text-emerald-400 text-3xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-xl">KeePassXC</div>
+                        <div class="text-xs text-emerald-400">Grátis • Offline</div>
+                    </div>
+                </div>
+                <p class="text-slate-400 text-sm">Versão offline e open source. Ideal se você prefere não sincronizar suas senhas na nuvem.</p>
+                <div class="mt-6 pt-6 border-t border-slate-800">
+                    <a href="https://keepassxc.org" target="_blank" class="inline-flex items-center text-emerald-400 hover:text-emerald-300 text-sm font-medium">
+                        Visitar site <i class="fa-solid fa-external-link-alt ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2FA -->
+    <section class="bg-slate-900 border-y border-slate-800">
+        <div class="max-w-screen-xl mx-auto px-8 py-16">
+            <div class="grid lg:grid-cols-2 gap-x-16 gap-y-8 items-center">
+                <div>
+                    <div class="uppercase tracking-[3px] text-emerald-400 text-xs font-bold mb-3">CAMADA EXTRA DE PROTEÇÃO</div>
+                    <h2 class="section-header mb-6">Ative a Autenticação de Dois Fatores (2FA)</h2>
+                    <p class="text-lg text-slate-400">Mesmo que alguém descubra sua senha, o 2FA impede que consigam acessar sua conta.</p>
+                    
+                    <div class="mt-8 space-y-4">
+                        <div class="flex items-center gap-3 text-sm">
+                            <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                            <span>App autenticador (Google Authenticator, Authy, Aegis) → <strong class="text-emerald-400">Mais seguro</strong></span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm">
+                            <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                            <span>Chaves de segurança físicas (YubiKey) → <strong class="text-emerald-400">Mais seguro ainda</strong></span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm">
+                            <i class="fa-solid fa-times-circle text-red-400"></i>
+                            <span>SMS → Evite sempre que possível (pode ser interceptado)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-8">
+                    <h4 class="font-semibold mb-4 flex items-center gap-x-2">
+                        <i class="fa-solid fa-mobile-alt"></i> 
+                        <span>Como ativar o 2FA</span>
+                    </h4>
+                    <ol class="space-y-4 text-sm text-slate-300 list-decimal list-inside">
+                        <li>Acesse as configurações de segurança da sua conta</li>
+                        <li>Procure por "Autenticação de dois fatores" ou "Verificação em duas etapas"</li>
+                        <li>Escolha "App autenticador" ou "Chave de segurança"</li>
+                        <li>Escaneie o código QR com seu app</li>
+                        <li>Salve os códigos de backup em local seguro</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FERRAMENTAS INTERATIVAS -->
+    <section id="ferramentas" class="max-w-screen-xl mx-auto px-8 py-20">
+        <div class="text-center mb-12">
+            <div class="inline-block px-4 py-1 bg-emerald-500/10 text-emerald-400 text-xs tracking-[2px] font-bold rounded-3xl mb-4">INTERATIVO</div>
+            <h2 class="section-header">Teste e crie senhas seguras agora</h2>
+            <p class="text-slate-400 mt-3 max-w-md mx-auto">Use nossas ferramentas gratuitas para verificar a força da sua senha ou gerar uma nova senha ultra segura.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            
+            <!-- GERADOR DE SENHAS -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8">
+                <div class="flex items-center gap-x-3 mb-6">
+                    <div class="w-10 h-10 bg-emerald-500 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-magic text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-2xl">Gerador de Senhas</h3>
+                        <p class="text-sm text-slate-400">Crie senhas fortes instantaneamente</p>
+                    </div>
+                </div>
+
+                <!-- Generated Password -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-2 px-1">
+                        <div class="text-sm font-medium text-slate-300">Sua nova senha</div>
+                        <button onclick="copyPassword()" 
+                                class="flex items-center gap-x-2 text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 transition rounded-2xl text-emerald-400">
+                            <i class="fa-solid fa-copy"></i>
+                            <span>Copiar</span>
+                        </button>
+                    </div>
+                    
+                    <div class="relative">
+                        <input id="generated-password" type="text" readonly 
+                               class="password-input w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 transition text-xl font-mono py-4 px-5 rounded-3xl text-emerald-300"
+                               value="Clique em Gerar">
+                    </div>
+                </div>
+
+                <!-- Options -->
+                <div class="space-y-5 mb-8">
+                    <div>
+                        <div class="flex justify-between text-sm mb-2 px-1">
+                            <span class="font-medium">Comprimento</span>
+                            <span id="length-value" class="font-mono text-emerald-400">16</span>
+                        </div>
+                        <input type="range" id="length" min="8" max="32" step="1" value="16" 
+                               class="w-full accent-emerald-500" oninput="updateLengthValue()">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="flex items-center gap-x-3 cursor-pointer p-3 bg-slate-950 border border-slate-700 rounded-2xl hover:border-emerald-500/30 transition">
+                            <input type="checkbox" id="uppercase" checked class="accent-emerald-500 w-4 h-4">
+                            <span class="text-sm">Maiúsculas (A-Z)</span>
+                        </label>
+                        
+                        <label class="flex items-center gap-x-3 cursor-pointer p-3 bg-slate-950 border border-slate-700 rounded-2xl hover:border-emerald-500/30 transition">
+                            <input type="checkbox" id="lowercase" checked class="accent-emerald-500 w-4 h-4">
+                            <span class="text-sm">Minúsculas (a-z)</span>
+                        </label>
+                        
+                        <label class="flex items-center gap-x-3 cursor-pointer p-3 bg-slate-950 border border-slate-700 rounded-2xl hover:border-emerald-500/30 transition">
+                            <input type="checkbox" id="numbers" checked class="accent-emerald-500 w-4 h-4">
+                            <span class="text-sm">Números (0-9)</span>
+                        </label>
+                        
+                        <label class="flex items-center gap-x-3 cursor-pointer p-3 bg-slate-950 border border-slate-700 rounded-2xl hover:border-emerald-500/30 transition">
+                            <input type="checkbox" id="symbols" checked class="accent-emerald-500 w-4 h-4">
+                            <span class="text-sm">Símbolos (!@#$)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="generatePassword()" 
+                        class="w-full py-4 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition-all text-white font-semibold rounded-3xl flex items-center justify-center gap-x-3 shadow-lg shadow-emerald-500/30">
+                    <i class="fa-solid fa-sync-alt"></i>
+                    <span>Gerar nova senha</span>
+                </button>
+            </div>
+
+            <!-- VERIFICADOR DE FORÇA -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8">
+                <div class="flex items-center gap-x-3 mb-6">
+                    <div class="w-10 h-10 bg-emerald-500 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-2xl">Verificador de Força</h3>
+                        <p class="text-sm text-slate-400">Descubra o quão forte é sua senha</p>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <input id="password-input" type="password" placeholder="Digite sua senha aqui..." 
+                           class="password-input w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 transition text-lg py-4 px-5 rounded-3xl"
+                           oninput="checkPasswordStrength()">
+                    
+                    <div class="mt-3 flex items-center gap-x-3 px-1">
+                        <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="strength-bar" class="strength-bar h-full w-0 bg-red-500 rounded-full" style="width: 0%"></div>
+                        </div>
+                        <div id="strength-text" class="font-semibold text-sm w-24 text-right text-red-400">Muito fraca</div>
+                    </div>
+                </div>
+
+                <!-- Critérios -->
+                <div class="space-y-3 text-sm">
+                    <div id="crit-length" class="criterion flex items-center gap-x-3 text-slate-400">
+                        <i class="fa-solid fa-check-circle w-5"></i>
+                        <span>Pelo menos 12 caracteres</span>
+                    </div>
+                    <div id="crit-upper" class="criterion flex items-center gap-x-3 text-slate-400">
+                        <i class="fa-solid fa-check-circle w-5"></i>
+                        <span>Contém letra maiúscula</span>
+                    </div>
+                    <div id="crit-lower" class="criterion flex items-center gap-x-3 text-slate-400">
+                        <i class="fa-solid fa-check-circle w-5"></i>
+                        <span>Contém letra minúscula</span>
+                    </div>
+                    <div id="crit-number" class="criterion flex items-center gap-x-3 text-slate-400">
+                        <i class="fa-solid fa-check-circle w-5"></i>
+                        <span>Contém número</span>
+                    </div>
+                    <div id="crit-symbol" class="criterion flex items-center gap-x-3 text-slate-400">
+                        <i class="fa-solid fa-check-circle w-5"></i>
+                        <span>Contém símbolo especial</span>
+                    </div>
+                </div>
+
+                <div id="feedback" class="mt-6 p-4 bg-slate-950 border border-slate-700 rounded-2xl text-xs hidden">
+                    <!-- Feedback dinâmico -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusão -->
+    <section class="max-w-screen-xl mx-auto px-8 pb-20">
+        <div class="bg-gradient-to-br from-emerald-900/30 to-slate-900 border border-emerald-800/50 rounded-3xl p-10 md:p-14 text-center">
+            <h2 class="text-4xl font-display font-bold tracking-tighter mb-4">Comece hoje a proteger sua vida digital</h2>
+            <p class="max-w-lg mx-auto text-lg text-slate-300">Uma senha forte é a primeira linha de defesa contra hackers. Não espere ser vítima de um vazamento.</p>
+            
+            <div class="flex justify-center gap-x-4 mt-8">
+                <button onclick="document.getElementById('ferramentas').scrollIntoView({ behavior: 'smooth' })" 
+                        class="px-8 py-4 bg-white text-slate-900 hover:bg-slate-100 transition font-semibold rounded-3xl flex items-center gap-x-2">
+                    <span>Testar minha senha agora</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950">
+        <div class="max-w-screen-xl mx-auto px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-y-4 text-sm text-slate-400">
+                <div>© 2026 • Site educativo sobre segurança digital</div>
+                <div class="flex items-center gap-x-6">
+                    <a href="https://haveibeenpwned.com" target="_blank" class="hover:text-emerald-400 transition">Verificar vazamentos</a>
+                    <a href="https://bitwarden.com" target="_blank" class="hover:text-emerald-400 transition">Bitwarden</a>
+                    <span class="hidden md:inline">Feito com ❤️ para sua segurança</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#10b981');
+        }
+
+        // Password Generator
+        function updateLengthValue() {
+            const lengthSlider = document.getElementById('length');
+            const lengthValue = document.getElementById('length-value');
+            lengthValue.textContent = lengthSlider.value;
+        }
+
+        function generatePassword() {
+            const length = parseInt(document.getElementById('length').value);
+            const hasUpper = document.getElementById('uppercase').checked;
+            const hasLower = document.getElementById('lowercase').checked;
+            const hasNumbers = document.getElementById('numbers').checked;
+            const hasSymbols = document.getElementById('symbols').checked;
+
+            const upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lower = 'abcdefghijklmnopqrstuvwxyz';
+            const numbers = '0123456789';
+            const symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+            let charset = '';
+            if (hasUpper) charset += upper;
+            if (hasLower) charset += lower;
+            if (hasNumbers) charset += numbers;
+            if (hasSymbols) charset += symbols;
+
+            if (!charset) {
+                alert('Selecione pelo menos um tipo de caractere!');
+                return;
+            }
+
+            let password = '';
+            const array = new Uint32Array(length);
+            window.crypto.getRandomValues(array);
+
+            for (let i = 0; i < length; i++) {
+                password += charset[array[i] % charset.length];
+            }
+
+            document.getElementById('generated-password').value = password;
+        }
+
+        function copyPassword() {
+            const passwordField = document.getElementById('generated-password');
+            if (!passwordField.value || passwordField.value === 'Clique em Gerar') {
+                alert('Gere uma senha primeiro!');
+                return;
+            }
+            
+            navigator.clipboard.writeText(passwordField.value).then(() => {
+                const originalText = passwordField.value;
+                const btns = document.querySelectorAll('button');
+                
+                // Feedback visual
+                const originalValue = passwordField.value;
+                passwordField.value = '✓ Copiado!';
+                
+                setTimeout(() => {
+                    passwordField.value = originalValue;
+                }, 1400);
+            }).catch(() => {
+                // Fallback
+                passwordField.select();
+                document.execCommand('copy');
+                alert('Senha copiada!');
+            });
+        }
+
+        // Password Strength Checker
+        function checkPasswordStrength() {
+            const input = document.getElementById('password-input').value;
+            const bar = document.getElementById('strength-bar');
+            const text = document.getElementById('strength-text');
+            const feedback = document.getElementById('feedback');
+
+            // Reset
+            feedback.classList.add('hidden');
+
+            if (!input) {
+                bar.style.width = '0%';
+                bar.style.backgroundColor = '#ef4444';
+                text.textContent = 'Digite uma senha';
+                text.className = 'font-semibold text-sm w-24 text-right text-slate-400';
+                resetCriteria();
+                return;
+            }
+
+            let score = 0;
+            let feedbackText = '';
+
+            // Length
+            const lengthEl = document.getElementById('crit-length');
+            if (input.length >= 12) {
+                score += 30;
+                lengthEl.classList.add('text-emerald-400');
+                lengthEl.classList.remove('text-slate-400');
+                lengthEl.querySelector('i').classList.add('text-emerald-400');
+            } else {
+                lengthEl.classList.remove('text-emerald-400');
+                lengthEl.classList.add('text-slate-400');
+                lengthEl.querySelector('i').classList.remove('text-emerald-400');
+            }
+
+            // Uppercase
+            const upperEl = document.getElementById('crit-upper');
+            if (/[A-Z]/.test(input)) {
+                score += 15;
+                upperEl.classList.add('text-emerald-400');
+                upperEl.classList.remove('text-slate-400');
+            } else {
+                upperEl.classList.remove('text-emerald-400');
+                upperEl.classList.add('text-slate-400');
+            }
+
+            // Lowercase
+            const lowerEl = document.getElementById('crit-lower');
+            if (/[a-z]/.test(input)) {
+                score += 15;
+                lowerEl.classList.add('text-emerald-400');
+                lowerEl.classList.remove('text-slate-400');
+            } else {
+                lowerEl.classList.remove('text-emerald-400');
+                lowerEl.classList.add('text-slate-400');
+            }
+
+            // Number
+            const numberEl = document.getElementById('crit-number');
+            if (/[0-9]/.test(input)) {
+                score += 15;
+                numberEl.classList.add('text-emerald-400');
+                numberEl.classList.remove('text-slate-400');
+            } else {
+                numberEl.classList.remove('text-emerald-400');
+                numberEl.classList.add('text-slate-400');
+            }
+
+            // Symbol
+            const symbolEl = document.getElementById('crit-symbol');
+            if (/[^A-Za-z0-9]/.test(input)) {
+                score += 15;
+                symbolEl.classList.add('text-emerald-400');
+                symbolEl.classList.remove('text-slate-400');
+            } else {
+                symbolEl.classList.remove('text-emerald-400');
+                symbolEl.classList.add('text-slate-400');
+            }
+
+            // Bonus for length
+            if (input.length >= 16) score += 10;
+            if (input.length >= 20) score += 10;
+
+            // Penalty for common patterns
+            const commonPatterns = ['123', 'abc', 'qwerty', 'senha', 'password', '111', '000'];
+            let hasCommon = false;
+            commonPatterns.forEach(pattern => {
+                if (input.toLowerCase().includes(pattern)) hasCommon = true;
+            });
+
+            if (hasCommon) {
+                score = Math.max(score - 25, 10);
+                feedbackText = 'Evite sequências óbvias como 123 ou abc.';
+            }
+
+            // Update bar and text
+            let percentage = Math.min(score, 100);
+            bar.style.width = percentage + '%';
+
+            let strength = '';
+            let color = '';
+
+            if (percentage < 30) {
+                strength = 'Muito fraca';
+                color = '#ef4444';
+                bar.style.backgroundColor = '#ef4444';
+            } else if (percentage < 55) {
+                strength = 'Fraca';
+                color = '#f59e0b';
+                bar.style.backgroundColor = '#f59e0b';
+            } else if (percentage < 75) {
+                strength = 'Boa';
+                color = '#eab308';
+                bar.style.backgroundColor = '#eab308';
+            } else if (percentage < 90) {
+                strength = 'Forte';
+                color = '#22c55e';
+                bar.style.backgroundColor = '#22c55e';
+            } else {
+                strength = 'Muito forte';
+                color = '#10b981';
+                bar.style.backgroundColor = '#10b981';
+            }
+
+            text.textContent = strength;
+            text.style.color = color;
+
+            // Show feedback
+            if (feedbackText || percentage < 70) {
+                feedback.classList.remove('hidden');
+                feedback.innerHTML = `
+                    <div class="flex gap-2 items-start">
+                        <i class="fa-solid fa-info-circle text-emerald-400 mt-0.5"></i>
+                        <div>
+                            <span class="font-medium">Dica:</span> 
+                            ${feedbackText || 'Tente adicionar mais caracteres ou símbolos para torná-la ainda mais forte.'}
+                        </div>
+                    </div>
+                `;
+            } else {
+                feedback.classList.add('hidden');
+            }
+        }
+
+        function resetCriteria() {
+            const criteria = ['crit-length', 'crit-upper', 'crit-lower', 'crit-number', 'crit-symbol'];
+            criteria.forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('text-emerald-400');
+                el.classList.add('text-slate-400');
+                el.querySelector('i').classList.remove('text-emerald-400');
+            });
+        }
+
+        // Initialize everything
+        function init() {
+            initializeTailwind();
+            
+            // Set initial length value
+            const lengthSlider = document.getElementById('length');
+            const lengthValue = document.getElementById('length-value');
+            lengthValue.textContent = lengthSlider.value;
+            
+            // Generate initial password
+            setTimeout(() => {
+                generatePassword();
+            }, 300);
+
+            // Add keyboard support for generator
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "?" && document.activeElement.tagName === "BODY") {
+                    e.preventDefault();
+                    generatePassword();
+                }
+            });
+
+            // Make sure checker starts clean
+            const input = document.getElementById('password-input');
+            input.addEventListener('focus', function() {
+                if (!input.value) {
+                    document.getElementById('strength-text').textContent = 'Digite uma senha';
+                }
+            });
+
+            // Easter egg: Konami code for fun
+            let konami = [];
+            const pattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+            document.addEventListener('keydown', function(e) {
+                konami.push(e.key);
+                if (konami.length > 10) konami.shift();
+                if (konami.join(',') === pattern.join(',')) {
+                    const hero = document.querySelector('.hero-bg');
+                    if (hero) {
+                        hero.style.transition = 'all 1s';
+                        hero.style.background = 'linear-gradient(135deg, #064e3b 0%, #052e16 100%)';
+                        setTimeout(() => {
+                            if (hero) hero.style.background = 'linear-gradient(135deg, #0f172a 0%, #1e1135 100%)';
+                        }, 2500);
+                    }
+                    konami = [];
+                }
+            });
+
+            console.log('%c[Senhas Seguras] Site carregado com sucesso. Dica: pressione "?" no teclado para gerar uma senha.', 'color:#64748b');
+        }
+
+        // Start the app
+        window.onload = init;
+    </script>
+</body>
+</html>
